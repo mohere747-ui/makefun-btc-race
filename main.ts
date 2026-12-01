@@ -4,7 +4,7 @@
 import { BPS, runBars, type Bar, type BarsState, type BuyInput, type SellInput } from './vendor/makefun-bars.ts';
 
 const SMA_WINDOW = 20;
-const SIGNAL_BPS = 250; // 0.25% from the SMA to trigger
+const SIGNAL_BPS = 25;  // 0.25% from the SMA to trigger // 0.25% from the SMA to trigger
 const MAX_BUY_BPS = 5000; // buy at most 50% of equity per order
 
 const closes = new Map<string, number[]>();
