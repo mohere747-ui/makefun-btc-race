@@ -41,7 +41,7 @@ await runBars({
       if (pendingBuy.has(sym)) {
         for (const p of batch.account.positions) {
           if (p.symbol === sym) {
-            entryPrice.set(sym, Number(p.cost) / 1000000n);
+            entryPrice.set(sym, Number((p as any).cost_quote_units) / 1000000);
             entryQty.set(sym, BigInt(p.qty));
             pendingBuy.delete(sym);
           }
