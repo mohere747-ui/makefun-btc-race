@@ -49,7 +49,7 @@ await runBars({
         if (!entryQty.has(sym)) {
           // the order was refused; the signal can fire again next bar
           if (now <= ave * (1 - SIGNAL_BPS / 10000)) {
-            return [{ side: 'buy', symbol: sym, notional_quote_units: state.cash / 2n, max_slippage_bps: 1000 }];
+            return [{ side: 'buy', symbol: sym, notional_quote_units: state.cash, max_slippage_bps: 1000 }];
           }
           continue;
         }
@@ -65,7 +65,7 @@ await runBars({
       }
       if (now <= ave * (1 - SIGNAL_BPS / 10000)) {
         pendingBuy.set(sym, true);
-        return [{ side: 'buy', symbol: sym, notional_quote_units: state.cash / 2n, max_slippage_bps: 1000 }];
+        return [{ side: 'buy', symbol: sym, notional_quote_units: state.cash, max_slippage_bps: 1000 }];
       }
     }
     return [];
