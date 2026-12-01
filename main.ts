@@ -4,7 +4,7 @@
 import { runBars, type Bar, type BarsState, type BuyInput, type SellInput } from './vendor/makefun-bars.ts';
 
 const SMA_WINDOW = 20;
-const SIGNAL_BPS = 25;   // 0.25% from the SMA to trigger
+const SIGNAL_BPS = 20;   // 0.25% from the SMA to trigger
 const STOP_BPS = 50;     // 0.05% below entry to exit a loser early (0.5%)
 const MAX_BUY_BPS = 5000; // buy at most 50% of equity per order
 
@@ -58,7 +58,7 @@ await runBars({
       const isHeld = entryQty.has(sym);
       if (isHeld) {
         const p = entryPrice.get(sym)!;
-        if (now >= ave * (1 + 15 / 10000) || now <= p * (1 - STOP_BPS / 10000)) {
+        if (now >= ave * (1 + SIGNAL_BPS / 10000) || now <= p * (1 - STOP_BPS / 10000)) {
           return [{ side: 'sell', symbol: sym, qty: entryQty.get(sym)!, max_slippage_bps: 1000 }];
         }
         continue;
